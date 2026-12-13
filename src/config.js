@@ -124,6 +124,7 @@ export const CATEGORIES = [
   'Studio Daisie',
   'Pets',
   'Kids sport/activities (other) and iphone, birthdays, gifts, random',
+  'School overseas trips',
 ];
 
 // Returns how many months of FY2026/27 (Jul->Jun) have elapsed, counting the
