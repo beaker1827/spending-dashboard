@@ -81,6 +81,7 @@ export const DIVIDEND_INCOME_ROW_NAME = 'Dividend Income';
 // spent — so they're tracked the same way as Tax payments rather than
 // counting against the household's spending totals.
 export const EXTRA_LOAN_REPAYMENTS_ROW_NAME = 'Extra loan repayments';
+export const TAX_REFUND_ROW_NAME = 'Tax refund';
 
 // The category list, in display order. Must match the text in column A of
 // the sheet exactly. Unknown rows in the sheet are ignored; categories listed
