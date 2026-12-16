@@ -1,4 +1,4 @@
-import { SHEET_ID, SHEET_TAB, SHEET_RANGE, TRANSACTIONS_TAB, TRANSACTIONS_RANGE, API_KEY, CATEGORIES, GROCERY_TOTAL_NAME, GROCERY_TOTAL_COMPONENTS, INCOME_ROW_NAME, TAX_PAYMENTS_ROW_NAME, DIVIDEND_INCOME_ROW_NAME, EXTRA_LOAN_REPAYMENTS_ROW_NAME, TAX_REFUND_ROW_NAME, MONTHS } from './config';
+import { SHEET_ID, SHEET_TAB, SHEET_RANGE, TRANSACTIONS_TAB, TRANSACTIONS_RANGE, API_KEY, CATEGORIES, GROCERY_TOTAL_NAME, GROCERY_TOTAL_COMPONENTS, INCOME_ROW_NAME, TAX_PAYMENTS_ROW_NAME, DIVIDEND_INCOME_ROW_NAME, EXTRA_LOAN_REPAYMENTS_ROW_NAME, TAX_REFUND_ROW_NAME, EXTRA_COSTS_ROW_NAME, MONTHS } from './config';
 
 function parseMoney(cell) {
   if (cell === undefined || cell === null || cell === '') return 0;
@@ -83,6 +83,7 @@ export async function fetchSpendingData() {
   let dividendIncomeMonthly = new Array(MONTHS.length).fill(0);
   let extraLoanRepaymentsMonthly = new Array(MONTHS.length).fill(0);
     let taxRefundMonthly = new Array(MONTHS.length).fill(0);
+    let extraCostsMonthly = new Array(MONTHS.length).fill(0);
 
   for (const row of rows) {
     const label = (row[0] || '').toString().trim();
@@ -94,6 +95,10 @@ export async function fetchSpendingData() {
     }
     if (label === TAX_PAYMENTS_ROW_NAME) {
       taxPaymentsMonthly = MONTHS.map((_, i) => parseMoney(row[1 + i]));
+      continue;
+    }
+        if (label === EXTRA_COSTS_ROW_NAME) {
+      extraCostsMonthly = MONTHS.map((_, i) => parseMoney(row[1 + i]));
       continue;
     }
     if (label === DIVIDEND_INCOME_ROW_NAME) {
@@ -148,6 +153,7 @@ export async function fetchSpendingData() {
     dividendIncome: dividendIncomeMonthly,
     extraLoanRepayments: extraLoanRepaymentsMonthly,
         taxRefund: taxRefundMonthly,
+        extraCosts: extraCostsMonthly,
     transactionsByCategory,
   };
 }
