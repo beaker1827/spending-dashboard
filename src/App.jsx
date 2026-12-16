@@ -380,7 +380,7 @@ export default function App() {
             <span className="ledger-stamp__value">{money(taxPaymentsYtd)}</span>
           </div>
                     <div className="ledger-stamp__item ledger-stamp__item--highlight">
-            <span className="ledger-stamp__label">Tax refund to date</span>
+            <span className="ledger-stamp__label">Tax refund</span>
             <span className="ledger-stamp__value">{money(taxRefundYtd)}</span>
           </div>
           <div className="ledger-stamp__item">
