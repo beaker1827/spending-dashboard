@@ -42,6 +42,7 @@ export default function App() {
   const [taxPayments, setTaxPayments] = useState(null);
   const [dividendIncome, setDividendIncome] = useState(null);
   const [extraLoanRepayments, setExtraLoanRepayments] = useState(null);
+    const [taxRefund, setTaxRefund] = useState(null);
   const [transactionsByCategory, setTransactionsByCategory] = useState({});
   const [error, setError] = useState(null);
 
@@ -53,6 +54,7 @@ export default function App() {
         setTaxPayments(taxPayments);
         setDividendIncome(dividendIncome);
         setExtraLoanRepayments(extraLoanRepayments);
+                setTaxRefund(taxRefund);
         setTransactionsByCategory(transactionsByCategory || {});
       })
       .catch((e) => setError(e.message));
@@ -155,6 +157,7 @@ export default function App() {
   );
   const targetVariance = runRate - OVERALL_ANNUAL_TARGET;
   const isOverTarget = targetVariance > 0;
+    const taxRefundYtd = useMemo(() => (taxRefund ? sum(taxRefund) : 0), [taxRefund]);
 
   const monthlyTotals = useMemo(() => {
     return MONTHS.map((label, i) => {
@@ -375,6 +378,10 @@ export default function App() {
           <div className="ledger-stamp__item">
             <span className="ledger-stamp__label">Tax payments to date</span>
             <span className="ledger-stamp__value">{money(taxPaymentsYtd)}</span>
+          </div>
+                    <div className="ledger-stamp__item ledger-stamp__item--highlight">
+            <span className="ledger-stamp__label">Tax refund to date</span>
+            <span className="ledger-stamp__value">{money(taxRefundYtd)}</span>
           </div>
           <div className="ledger-stamp__item">
             <span className="ledger-stamp__label">Extra loan repayments to date</span>
