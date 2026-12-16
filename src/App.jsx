@@ -43,18 +43,20 @@ export default function App() {
   const [dividendIncome, setDividendIncome] = useState(null);
   const [extraLoanRepayments, setExtraLoanRepayments] = useState(null);
     const [taxRefund, setTaxRefund] = useState(null);
+    const [extraCosts, setExtraCosts] = useState(null);
   const [transactionsByCategory, setTransactionsByCategory] = useState({});
   const [error, setError] = useState(null);
 
   useEffect(() => {
     fetchSpendingData()
-      .then(({ categories, income, taxPayments, dividendIncome, extraLoanRepayments, transactionsByCategory }) => {
+      .then(({ categories, income, taxPayments, dividendIncome, extraLoanRepayments, taxRefund, extraCosts, transactionsByCategory }) => {
         setCategories(categories);
         setIncome(income);
         setTaxPayments(taxPayments);
         setDividendIncome(dividendIncome);
         setExtraLoanRepayments(extraLoanRepayments);
                 setTaxRefund(taxRefund);
+                setExtraCosts(extraCosts);
         setTransactionsByCategory(transactionsByCategory || {});
       })
       .catch((e) => setError(e.message));
@@ -158,6 +160,7 @@ export default function App() {
   const targetVariance = runRate - OVERALL_ANNUAL_TARGET;
   const isOverTarget = targetVariance > 0;
     const taxRefundYtd = useMemo(() => (taxRefund ? sum(taxRefund) : 0), [taxRefund]);
+    const extraCostsYtd = useMemo(() => (extraCosts ? sum(extraCosts) : 0), [extraCosts]);
 
   const monthlyTotals = useMemo(() => {
     return MONTHS.map((label, i) => {
@@ -390,6 +393,10 @@ export default function App() {
           <div className="ledger-stamp__item ledger-stamp__item--highlight">
             <span className="ledger-stamp__label">Dividend income to date</span>
             <span className="ledger-stamp__value">{money(dividendIncomeYtd)}</span>
+          </div>
+                    <div className="ledger-stamp__item">
+            <span className="ledger-stamp__label">Extra costs to date</span>
+            <span className="ledger-stamp__value">{money(extraCostsYtd)}</span>
           </div>
         </div>
         <p className="ledger-caption">Tracked separately — discretionary or one-off, and excluded from Spent to date, Projected Annual, and Vs. target above.</p>
