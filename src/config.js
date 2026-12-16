@@ -82,7 +82,10 @@ export const DIVIDEND_INCOME_ROW_NAME = 'Dividend Income';
 // counting against the household's spending totals.
 export const EXTRA_LOAN_REPAYMENTS_ROW_NAME = 'Extra loan repayments';
 export const TAX_REFUND_ROW_NAME = 'Tax refund';
-
+// One-off extra costs (Mabel France school trip). Comes off the money
+// available for extra mortgage payments, so it's tracked in its own box
+// and excluded from the spending totals.
+export const EXTRA_COSTS_ROW_NAME = 'School overseas trips';
 // The category list, in display order. Must match the text in column A of
 // the sheet exactly. Unknown rows in the sheet are ignored; categories listed
 // here but missing from the sheet simply show as $0.
@@ -125,7 +128,6 @@ export const CATEGORIES = [
   'Studio Daisie',
   'Pets',
   'Kids sport/activities (other) and iphone, birthdays, gifts, random',
-  'School overseas trips',
 ];
 
 // Returns how many months of FY2026/27 (Jul->Jun) have elapsed, counting the
