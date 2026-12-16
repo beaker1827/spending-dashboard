@@ -467,7 +467,7 @@ html, body { margin: 0; padding: 0; background: var(--bg); }
 
 .ledger-footer-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   margin-top: 20px;
 }
